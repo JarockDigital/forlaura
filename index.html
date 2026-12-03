@@ -1136,7 +1136,45 @@
     }
 
     /* 5. CHAPTER 2 — SAVED MEMORIES */
+    .memories-spread {
+      position: relative;
+    }
+
+    .section-corner-flower {
+      position: absolute;
+      width: clamp(44px, 6vw, 68px);
+      height: auto;
+      color: var(--garnet);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .section-corner-flower.is-tl {
+      top: clamp(1.5rem, 4vw, 3rem);
+      left: clamp(0.75rem, 2.5vw, 2rem);
+    }
+
+    .section-corner-flower.is-tr {
+      top: clamp(1.5rem, 4vw, 3rem);
+      right: clamp(0.75rem, 2.5vw, 2rem);
+      transform: scaleX(-1);
+    }
+
+    .section-corner-flower.is-bl {
+      bottom: clamp(1.5rem, 4vw, 3rem);
+      left: clamp(0.75rem, 2.5vw, 2rem);
+      transform: scaleY(-1);
+    }
+
+    .section-corner-flower.is-br {
+      bottom: clamp(1.5rem, 4vw, 3rem);
+      right: clamp(0.75rem, 2.5vw, 2rem);
+      transform: scale(-1, -1);
+    }
+
     .memories-header {
+      position: relative;
+      z-index: 1;
       text-align: center;
       max-width: 680px;
       margin: 0 auto clamp(2.5rem, 6vw, 4.2rem);
@@ -1149,6 +1187,8 @@
     }
 
     .memories-editorial {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1fr;
       gap: clamp(2.5rem, 5vw, 4rem);
@@ -1175,17 +1215,22 @@
       display: none;
     }
 
-    .cameo-wrap {
+    .cameo-wrap,
+    .framed-wrap {
       position: relative;
-      width: min(360px, 100%);
+    }
+
+    .cameo-wrap {
+      width: min(330px, 100%);
     }
 
     .cameo-arch {
       width: 100%;
-      border-radius: 14px;
+      aspect-ratio: 3 / 4;
+      border-radius: 180px;
       overflow: hidden;
       border: 1px solid var(--rule-strong);
-      padding: 0.65rem;
+      padding: 0.6rem;
       background-color: var(--cream);
       box-shadow: var(--shadow-paper);
       transition: transform 0.5s var(--ease);
@@ -1193,13 +1238,16 @@
 
     .cameo-arch-inner {
       width: 100%;
-      border-radius: 8px;
+      height: 100%;
+      border-radius: 170px;
       overflow: hidden;
     }
 
     .cameo-arch img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
       display: block;
       transition: transform 0.65s var(--ease);
     }
@@ -1212,17 +1260,42 @@
       transform: scale(1.035);
     }
 
-    .cameo-sprig {
+    .cameo-sprig,
+    .photo-sprig {
       position: absolute;
-      bottom: -14px;
-      right: -12px;
-      width: 68px;
+      width: 62px;
       color: var(--garnet);
       pointer-events: none;
     }
 
+    .cameo-sprig {
+      bottom: -14px;
+      right: -12px;
+      width: 68px;
+    }
+
+    .photo-sprig.is-tr {
+      top: -16px;
+      right: -14px;
+      transform: rotate(12deg);
+    }
+
+    .photo-sprig.is-bl {
+      bottom: -16px;
+      left: -14px;
+      transform: scale(-1, -1) rotate(8deg);
+    }
+
+    .photo-sprig.is-br {
+      bottom: -14px;
+      right: -14px;
+      transform: rotate(-6deg);
+    }
+
     .gallery-mount {
-      width: 100%;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
       background-color: var(--cream);
       border: 1px solid var(--rule);
       padding: clamp(0.9rem, 2.2vw, 1.35rem);
@@ -1235,16 +1308,75 @@
     }
 
     .gallery-mount-inner {
-      width: 100%;
       overflow: hidden;
-      background-color: var(--linen);
+      background-color: transparent;
     }
 
     .gallery-mount-inner img {
-      width: 100%;
+      width: auto;
+      max-width: 100%;
+      max-height: 440px;
       height: auto;
       display: block;
       transition: transform 0.65s var(--ease);
+    }
+
+    .gallery-mount.is-arch-top {
+      border-radius: 170px 170px 14px 14px;
+      border-color: var(--rule-strong);
+      padding: 0.75rem 0.75rem 1rem;
+      transform: rotate(1deg);
+    }
+
+    .gallery-mount.is-arch-top .gallery-mount-inner {
+      border-radius: 162px 162px 8px 8px;
+    }
+
+    .gallery-mount.is-polaroid {
+      padding: 0.85rem 0.85rem 2.35rem;
+      border-color: var(--rule-strong);
+      transform: rotate(-1.2deg);
+    }
+
+    .gallery-mount.is-polaroid .gallery-mount-inner {
+      border: 1px solid var(--rule);
+    }
+
+    .gallery-mount.is-museum {
+      position: relative;
+      padding: 1.15rem;
+      border: 1px solid var(--rule-strong);
+      transform: rotate(0.7deg);
+    }
+
+    .gallery-mount.is-museum::before,
+    .gallery-mount.is-museum::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--garnet);
+      pointer-events: none;
+    }
+
+    .gallery-mount.is-museum::before {
+      top: 7px;
+      left: 7px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .gallery-mount.is-museum::after {
+      bottom: 7px;
+      right: 7px;
+      border-left: none;
+      border-top: none;
+    }
+
+    .memory-piece:hover .gallery-mount.is-arch-top,
+    .memory-piece:hover .gallery-mount.is-polaroid,
+    .memory-piece:hover .gallery-mount.is-museum {
+      transform: translateY(-4px) rotate(0deg);
     }
 
     /* 6. CHAPTER 3 — REASONS WHY I LOVE YOU */
@@ -1980,7 +2112,36 @@
     </div>
 
     <!-- 4. CHAPTER 2 — SAVED MEMORIES -->
-    <section class="spread" aria-labelledby="memoriesHeading">
+    <section class="spread memories-spread" aria-labelledby="memoriesHeading">
+      <svg class="section-corner-flower is-tl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 54C16 36 28 22 48 12" />
+        <path d="M16 40C10 32 10 23 16 17C22 23 22 32 16 40Z" />
+        <path d="M29 27C37 27 44 31 48 38C40 40 33 36 29 27Z" />
+        <circle cx="48" cy="12" r="3" />
+        <path d="M48 6V9M48 15V18M42 12H45M51 12H54" />
+      </svg>
+      <svg class="section-corner-flower is-tr" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 54C16 36 28 22 48 12" />
+        <path d="M16 40C10 32 10 23 16 17C22 23 22 32 16 40Z" />
+        <path d="M29 27C37 27 44 31 48 38C40 40 33 36 29 27Z" />
+        <circle cx="48" cy="12" r="3" />
+        <path d="M48 6V9M48 15V18M42 12H45M51 12H54" />
+      </svg>
+      <svg class="section-corner-flower is-bl" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 54C16 36 28 22 48 12" />
+        <path d="M16 40C10 32 10 23 16 17C22 23 22 32 16 40Z" />
+        <path d="M29 27C37 27 44 31 48 38C40 40 33 36 29 27Z" />
+        <circle cx="48" cy="12" r="3" />
+        <path d="M48 6V9M48 15V18M42 12H45M51 12H54" />
+      </svg>
+      <svg class="section-corner-flower is-br" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 54C16 36 28 22 48 12" />
+        <path d="M16 40C10 32 10 23 16 17C22 23 22 32 16 40Z" />
+        <path d="M29 27C37 27 44 31 48 38C40 40 33 36 29 27Z" />
+        <circle cx="48" cy="12" r="3" />
+        <path d="M48 6V9M48 15V18M42 12H45M51 12H54" />
+      </svg>
+
       <div class="memories-header gs-reveal">
         <span class="kicker">Saved here</span>
         <h2 id="memoriesHeading" class="editorial-heading">
@@ -1994,7 +2155,7 @@
           <div class="cameo-wrap">
             <div class="cameo-arch">
               <div class="cameo-arch-inner">
-                <img src="IMG_5732.JPG" alt="Gray kitten sitting by a window" />
+                <img src="IMG_5737.JPG" alt="Together is our favorite place to be painted on a red wall" />
               </div>
             </div>
             <svg class="cameo-sprig" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2007,26 +2168,50 @@
         </figure>
 
         <figure class="memory-piece gs-reveal" data-lightbox="true">
-          <div class="gallery-mount">
-            <div class="gallery-mount-inner">
-              <img src="IMG_5734.JPG" alt="Hand-painted brown cat with blush cheeks and pink tongue" />
+          <div class="framed-wrap">
+            <div class="gallery-mount is-arch-top">
+              <div class="gallery-mount-inner">
+                <img src="IMG_5734.JPG" alt="Split L and R heart drawing with colorful flowers" />
+              </div>
             </div>
+            <svg class="photo-sprig is-tr" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 68C28 54 46 38 66 16" />
+              <path d="M29 53C22 46 21 38 25 32C31 36 33 44 29 53Z" />
+              <path d="M44 39C52 39 59 42 63 48C56 50 48 47 44 39Z" />
+              <path d="M56 26C51 19 52 12 58 8C62 13 62 20 56 26Z" />
+            </svg>
           </div>
         </figure>
 
-        <figure class="memory-piece is-hidden-slot gs-reveal" data-bonus-file="bonus-1.jpg" data-lightbox="true">
-          <div class="gallery-mount">
-            <div class="gallery-mount-inner">
-              <img src="bonus-1.jpg" alt="Saved memory" />
+        <figure class="memory-piece gs-reveal" data-lightbox="true">
+          <div class="framed-wrap">
+            <div class="gallery-mount is-polaroid">
+              <div class="gallery-mount-inner">
+                <img src="IMG_5731.JPG" alt="Three sandwiches spelling I LOVE YOU in mustard" />
+              </div>
             </div>
+            <svg class="photo-sprig is-bl" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 68C28 54 46 38 66 16" />
+              <path d="M29 53C22 46 21 38 25 32C31 36 33 44 29 53Z" />
+              <path d="M44 39C52 39 59 42 63 48C56 50 48 47 44 39Z" />
+              <path d="M56 26C51 19 52 12 58 8C62 13 62 20 56 26Z" />
+            </svg>
           </div>
         </figure>
 
-        <figure class="memory-piece is-hidden-slot gs-reveal" data-bonus-file="bonus-2.jpg" data-lightbox="true">
-          <div class="gallery-mount">
-            <div class="gallery-mount-inner">
-              <img src="bonus-2.jpg" alt="Saved memory" />
+        <figure class="memory-piece gs-reveal" data-lightbox="true">
+          <div class="framed-wrap">
+            <div class="gallery-mount is-museum">
+              <div class="gallery-mount-inner">
+                <img src="IMG_5722.JPG" alt="Two armored Minecraft players standing together on a birch roof terrace" />
+              </div>
             </div>
+            <svg class="photo-sprig is-br" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 68C28 54 46 38 66 16" />
+              <path d="M29 53C22 46 21 38 25 32C31 36 33 44 29 53Z" />
+              <path d="M44 39C52 39 59 42 63 48C56 50 48 47 44 39Z" />
+              <path d="M56 26C51 19 52 12 58 8C62 13 62 20 56 26Z" />
+            </svg>
           </div>
         </figure>
       </div>
