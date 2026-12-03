@@ -1451,6 +1451,9 @@
       text-align: center;
       gap: 0.9rem;
       padding: 1rem 0 0.5rem;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       transition: opacity 0.45s ease, transform 0.45s var(--ease);
     }
 
@@ -1471,7 +1474,10 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      touch-action: manipulation;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
       transition: transform 0.25s var(--ease), background-color 0.25s ease;
     }
 
@@ -2545,6 +2551,7 @@
       function unfoldLetter() {
         if (letterOpened) return;
         letterOpened = true;
+        if (window.getSelection) window.getSelection().removeAllRanges();
         if (navigator.vibrate) navigator.vibrate(30);
         hugSealStage.classList.add("is-hidden");
         letterReveal.classList.add("is-unfolded");
@@ -2565,7 +2572,7 @@
       function startHold(e) {
         if (letterOpened) return;
         if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return;
-        if (e.type === "keydown") e.preventDefault();
+        if (e.type === "keydown" || e.type === "pointerdown") e.preventDefault();
         if (holdRaf) return;
         hugSealBtn.classList.add("is-holding");
         hugHint.textContent = "Keep holding...";
@@ -2585,6 +2592,8 @@
         hugHint.textContent = "Press & hold for a long hug";
       }
 
+      hugSealStage.addEventListener("contextmenu", (e) => e.preventDefault());
+      hugSealBtn.addEventListener("contextmenu", (e) => e.preventDefault());
       hugSealBtn.addEventListener("pointerdown", startHold);
       hugSealBtn.addEventListener("pointerup", cancelHold);
       hugSealBtn.addEventListener("pointerleave", cancelHold);
